@@ -16,6 +16,34 @@ const BookItem = (prod)=>{
     <h6 className="ms-5" style={{float:"left"}}>author : {prod.author}</h6>
     <h6  className="ms-5" style={{float:"left"}}>Status : {prod.no_of_copies>0?"Available":"Not available"} </h6>
     <h6 className="ms-5" style={{float:"left"}}>Copies Available : {prod.no_of_copies}</h6>
+    <div className="ms-5" style={{float:"left", clear:"both", marginTop:"10px"}}>
+  <span style={{color:"#ffa500", fontSize:"18px"}}>
+    {"★".repeat(Math.floor(prod.rating || 0))}
+    {"☆".repeat(5 - Math.floor(prod.rating || 0))}
+  </span>
+  <span style={{marginLeft:"8px", color:"#666"}}>
+    {prod.rating ? prod.rating.toFixed(1) : "No rating"}
+  </span>
+
+  <div style={{clear:"both", marginTop:"15px", marginBottom:"10px"}}>
+  <button 
+    onClick={() => window.open(prod.readingUrl, '_blank')}
+    style={{
+      backgroundColor: "#007bff",
+      color: "white", 
+      border: "none",
+      padding: "8px 16px",
+      borderRadius: "5px",
+      cursor: "pointer",
+      fontSize: "14px"
+    }}
+    onMouseOver={(e) => e.target.style.backgroundColor = "#0056b3"}
+    onMouseOut={(e) => e.target.style.backgroundColor = "#007bff"}
+  >
+    📖 Read Online
+  </button>
+</div>
+</div>
     </div>
 
     </div>);

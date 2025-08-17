@@ -16,6 +16,7 @@ import ForgotPass from "./components/forgotPass";
 import Loading from "./components/loading";
 import RemoveBook from "./components/book/removeBook";
 import Search from "./components/search";
+import AddMyBook from "./components/personal/addMyBook";
 function App() {
   const [books,setBooks] = useState([]);
   const [user,setUser] = useState({});
@@ -83,8 +84,45 @@ function App() {
 }
 else{
   getBooks().then((resp)=>{
+  if(resp && resp.length > 0) {
     setBooks(resp);
-  })
+  } else {
+    // Show sample books when database is empty
+    const sampleBooks = [
+      {
+        _id: 'sample1',
+        name: 'The Alchemist',
+        author: 'Paulo Coelho',
+        publishedDate: '1988',
+        no_of_copies: 5,
+        photo: null, // We'll use default image
+        rating: 4.5,
+        readingUrl: 'https://www.gutenberg.org/files/74/74-h/74-h.htm'
+      },
+      {
+        _id: 'sample2', 
+        name: 'Atomic Habits',
+        author: 'James Clear',
+        publishedDate: '2018',
+        no_of_copies: 3,
+        photo: null,
+        rating: 4.7,
+        readingUrl: 'https://example.com/atomic-habits'
+      },
+      {
+        _id: 'sample3',
+        name: 'Harry Potter',
+        author: 'J.K. Rowling', 
+        publishedDate: '1997',
+        no_of_copies: 8,
+        photo: null,
+        rating: 4.8,
+        readingUrl: 'https://example.com/harry-potter'
+      }
+    ];
+    setBooks(sampleBooks);
+  }
+})
   .catch((err)=>{
     console.log(err);
   })
@@ -117,7 +155,7 @@ var interval = setInterval(function () {
             <Route path="/forgot/verify/:token" element={<ForgotPassword/>}/>
             <Route path="/forgot" element={<ForgotPass/>}/>
             <Route exact path='/' element={<Home books={books} load={loading}/>}/>
-           
+            <Route path="/add-my-book" element={<AddMyBook/>}/>
 
            </Routes>
            

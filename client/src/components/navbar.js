@@ -29,10 +29,16 @@ const Navbar = (props) => {
             <li className="nav-item">
               <a className="nav-link" style={{fontFamily:"Times New Roman",  color: "white",marginRight:"35px" }} href="/cart">Cart</a>
             </li>:<></>
-}
-{(isUserAuth() && isUserAuth().token && isUserAuth().user)?
+              }
+            {(isUserAuth() && isUserAuth().token && isUserAuth().user)?
             <li className="nav-item">
               <a className="nav-link" style={{fontFamily:"Times New Roman",  color: "white",marginRight:"35px" }} href="/profile">Profile</a>
+            </li>
+            :<></>}
+
+            {(isUserAuth() && isUserAuth().token && isUserAuth().user)?
+            <li className="nav-item">
+              <a className="nav-link" style={{fontFamily:"Times New Roman",  color: "white",marginRight:"35px" }} href="/add-my-book">My Books</a>
             </li>
             :<></>}
            

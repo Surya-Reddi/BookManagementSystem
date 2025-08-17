@@ -3,7 +3,7 @@ import { isAdminAuth } from "./admin";
 export const getBooks = ()=>{
    if(isAdminAuth()){
       console.log(isAdminAuth().token);
-      return axios.get("http://localhost:8000/admin/book",{
+      return axios.get("http://localhost:5000/admin/book",{
        headers:{ Authorization:`Bearer ${isAdminAuth().token}` }
       }).
       then((resp)=>{
@@ -11,7 +11,7 @@ export const getBooks = ()=>{
       })
    }
    else{
-        return  axios.get("http://localhost:8000/users/book/").then((resp)=>{
+        return  axios.get("http://localhost:5000/users/book/").then((resp)=>{
             return resp.data.resp;
 
          })
@@ -22,7 +22,7 @@ export const getBooks = ()=>{
       }
 };
 export const addBook = (book) =>{
-   return axios.post("http://localhost:8000/admin/book/",book,{headers:{Authorization:`Bearer ${isAdminAuth().token}`}}).then((resp)=>{
+   return axios.post("http://localhost:5000/admin/book/",book,{headers:{Authorization:`Bearer ${isAdminAuth().token}`}}).then((resp)=>{
      
       return resp;
    })
@@ -33,7 +33,7 @@ export const addBook = (book) =>{
 
 };
 export const getBookDetail = (props) =>{
-   return axios.get(`http://localhost:8000/users/book/${props}`).then((resp)=>{
+   return axios.get(`http://localhost:5000/users/book/${props}`).then((resp)=>{
       return resp.data.book;
       
    })
@@ -43,7 +43,7 @@ export const getBookDetail = (props) =>{
 }
 export const BookManage = (book) =>{
   if(book.take==1){
-    return axios.put(`http://localhost:8000/admin/take/${book.ref_no}/${book.reg_no}`,
+    return axios.put(`http://localhost:5000/admin/take/${book.ref_no}/${book.reg_no}`,
     {},{headers:{Authorization:`Bearer ${isAdminAuth().token}`}})
     .then((resp)=>{
       return resp;
@@ -54,7 +54,7 @@ export const BookManage = (book) =>{
 
   }
   else{
-   return axios.put(`http://localhost:8000/admin/give/${book.ref_no}/${book.reg_no}`,{}
+   return axios.put(`http://localhost:5000/admin/give/${book.ref_no}/${book.reg_no}`,{}
    ,{headers:{Authorization:`Bearer ${isAdminAuth().token}`}})
    .then((resp)=>{
       return resp;

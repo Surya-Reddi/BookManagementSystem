@@ -12,6 +12,7 @@ const signUpRouter = require("./Routes/signUpRouter");
 const adminRouter = require("./Routes/adminRouter");
 const userRouter = require("./Routes/userRouter");
 const forgotRouter = require("./Routes/forgotRouter");
+const personalBooksRouter = require("./Routes/personalBooksRouter");
 mongoose.connect(mongourl,{
     useNewUrlParser:true,
     useUnifiedTopology:true
@@ -28,6 +29,7 @@ app.use("/signup",signUpRouter);
 app.use("/forgot",forgotRouter);
 app.use("/admin/",adminRouter);
 app.use("/users/",userRouter);
+app.use("/personal-books", personalBooksRouter);
 app.use("/",(req,res)=>{
     res.send("Home page");
 });

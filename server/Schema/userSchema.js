@@ -34,7 +34,42 @@ const UserSchema = new mongoose.Schema({
     fine_paid:{
         type:Number,
         default:0
-    }
+    },
+    personalBooks:[{
+        title: {
+            type: String,
+            required: true
+        },
+        author: {
+            type: String,
+            required: true
+        },
+        status: {
+            type: String,
+            enum: ['finished', 'reading', 'want-to-read'],
+            default: 'finished'
+        },
+        rating: {
+            type: Number,
+            min: 0,
+            max: 5,
+            default: 0
+        },
+        review: {
+            type: String,
+            default: ""
+        },
+        progress: {
+            type: Number,
+            min: 0,
+            max: 100,
+            default: 0
+        },
+        dateAdded: {
+            type: Date,
+            default: Date.now
+        }
+    }]
 });
 module.exports = mongoose.model("User",UserSchema);
 

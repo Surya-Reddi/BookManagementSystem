@@ -75,8 +75,19 @@ router.post("/user/new",(req,res) =>{
                 x.password = req.body.password;
                 x.token = token;
                 x.save().then((z)=>{
-                  sendemail(req.body.gmail,url);
-                  return res.send("Email has been sent for verification");
+                 let newuser = new User({
+                  gmail: req.body.gmail,
+                  name: req.body.name,
+                  password: req.body.password,
+                  reg_no: req.body.reg_no
+                });
+
+                newuser.save().then((user) => {
+                  return res.send("Account created successfully! You can now sign in.");
+                }).catch((err) => {
+                  console.log(err);
+                  return res.send("Error creating account");
+                }); 
                 }).catch((err)=>{console.log(err);})
               }
               else{
@@ -89,8 +100,19 @@ router.post("/user/new",(req,res) =>{
               });
   
               newuser.save().then((resp)=>{
-                sendemail(req.body.gmail,url);
-                return res.send("Email has been sent for verification");
+                let newuser = new User({
+                gmail: req.body.gmail,
+                name: req.body.name,
+                password: req.body.password,
+                reg_no: req.body.reg_no
+              });
+
+              newuser.save().then((user) => {
+                return res.send("Account created successfully! You can now sign in.");
+              }).catch((err) => {
+                console.log(err);
+                return res.send("Error creating account");
+              });
               }).catch((err)=>{
              console.log(err);
               })
